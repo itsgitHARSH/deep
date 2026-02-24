@@ -1,0 +1,218 @@
+/* ============================
+   SPLIT TEXT BASE STYLES
+   ============================ */
+.char-wrap {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.char {
+  display: inline-block;
+  transform: translateY(110%);
+  will-change: transform;
+}
+
+.word {
+  display: inline-block;
+}
+
+.line-wrap {
+  overflow: hidden;
+  display: block;
+}
+
+.line-inner {
+  display: block;
+  transform: translateY(102%);
+  will-change: transform;
+}
+
+/* ============================
+   HERO CANVAS PARTICLES
+   ============================ */
+@keyframes particleFloat {
+  0%, 100% { transform: translateY(0) scale(1); opacity: 0.6; }
+  50% { transform: translateY(-20px) scale(1.1); opacity: 1; }
+}
+
+/* ============================
+   CARD ENTRANCE
+   ============================ */
+.card-enter {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: opacity 0.7s var(--ease-out-expo), transform 0.7s var(--ease-out-expo);
+}
+
+.card-enter.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ============================
+   IMAGE MASK REVEAL
+   ============================ */
+.img-reveal-wrap {
+  overflow: hidden;
+  position: relative;
+}
+
+.img-reveal-mask {
+  position: absolute;
+  inset: 0;
+  background: var(--bg);
+  transform-origin: left;
+  z-index: 2;
+}
+
+/* ============================
+   PARALLAX ELEMENTS
+   ============================ */
+[data-parallax] {
+  will-change: transform;
+}
+
+/* ============================
+   HORIZONTAL SCROLL SKEW
+   ============================ */
+.skew-wrap {
+  will-change: transform;
+  transition: transform 0.1s linear;
+}
+
+/* ============================
+   COUNTER ANIMATION
+   ============================ */
+.counter {
+  font-variant-numeric: tabular-nums;
+}
+
+/* ============================
+   LOADING CURTAIN (page transition)
+   ============================ */
+#page-curtain {
+  position: fixed;
+  inset: 0;
+  background: var(--accent);
+  z-index: 9997;
+  transform: scaleY(0);
+  transform-origin: bottom;
+  pointer-events: none;
+}
+
+/* ============================
+   HOVER MAGNETIC WRAPPER
+   ============================ */
+.magnetic-wrap {
+  display: inline-block;
+}
+
+/* ============================
+   SCROLL VELOCITY TEXT SKEW
+   ============================ */
+.velocity-text {
+  display: inline-block;
+  will-change: transform;
+  transition: transform 0.05s linear;
+}
+
+/* ============================
+   GLITCH EFFECT (optional for logo hover)
+   ============================ */
+@keyframes glitch1 {
+  0% { clip-path: inset(0 0 100% 0); transform: translate(0); }
+  10% { clip-path: inset(30% 0 50% 0); transform: translate(-3px, 2px); }
+  20% { clip-path: inset(70% 0 10% 0); transform: translate(3px, -2px); }
+  30% { clip-path: inset(0 0 100% 0); transform: translate(0); }
+  100% { clip-path: inset(0 0 100% 0); }
+}
+
+.glitch-text {
+  position: relative;
+}
+
+.glitch-text::before,
+.glitch-text::after {
+  content: attr(data-text);
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  opacity: 0;
+}
+
+.glitch-text:hover::before {
+  color: var(--accent-2);
+  animation: glitch1 0.4s steps(1) forwards;
+  opacity: 0.7;
+}
+
+/* ============================
+   BENTO CARD SPOTLIGHT
+   ============================ */
+.bento-spotlight {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(
+    400px circle at var(--mx, -999px) var(--my, -999px),
+    rgba(108, 99, 255, 0.07),
+    transparent 40%
+  );
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.bento-card:hover .bento-spotlight {
+  opacity: 1;
+}
+
+/* ============================
+   ANIMATED BORDER
+   ============================ */
+@keyframes borderRotate {
+  0% { --angle: 0deg; }
+  100% { --angle: 360deg; }
+}
+
+@property --angle {
+  syntax: '<angle>';
+  initial-value: 0deg;
+  inherits: false;
+}
+
+.animated-border {
+  border: 2px solid;
+  border-image: conic-gradient(
+    from var(--angle),
+    var(--accent) 0%,
+    var(--accent-2) 25%,
+    transparent 40%,
+    transparent 60%,
+    var(--accent-2) 75%,
+    var(--accent) 100%
+  ) 1;
+  animation: borderRotate 4s linear infinite;
+}
+
+/* ============================
+   NUMBER COUNT UP FLASH
+   ============================ */
+@keyframes numFlash {
+  0% { opacity: 0.3; }
+  100% { opacity: 1; }
+}
+
+/* ============================
+   FLOATING BADGE ANIMATION
+   ============================ */
+@keyframes badgeFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.floating {
+  animation: badgeFloat 3s ease-in-out infinite;
+}
